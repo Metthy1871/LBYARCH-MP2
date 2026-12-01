@@ -71,3 +71,5 @@ The following screenshot shows the same correctness verification under the Relea
 **Note:** The correctness check establishes agreement between the C and assembly implementations. It does not independently establish mathematical accuracy. At n = 2^30, both implementations exhibit a loss of accumulation precision due to the use of single-precision floating-point arithmetic.
 
 ## III. Demo Video
+
+[Watch the demo video](LBYARCH_MP2_Demo.mp4)
