@@ -1,5 +1,8 @@
 # LBYARCH-MP2
 
+**Members:**
+Adrian Matthew Dee S30D
+
 ## I. Performance Results
 
 All execution times were measured over 20 runs per kernel, with the average execution time reported in milliseconds (ms). Only the kernel execution was timed.
