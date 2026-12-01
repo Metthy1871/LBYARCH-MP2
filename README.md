@@ -1,6 +1,6 @@
 # LBYARCH-MP2
 
-## Performance Results
+## I. Performance Results
 
 All execution times were measured over 20 runs per kernel, with the average execution time reported in milliseconds (ms). Only the kernel execution was timed.
 
@@ -36,3 +36,35 @@ The results demonstrate that the performance advantage of handwritten assembly d
 - **Release:** C slightly outperformed assembly, although both implementations achieved nearly identical execution times.
 
 These findings demonstrate that assembly does not necessarily outperform compiler-generated machine code. Compiler optimizations in Release mode can substantially narrow the performance gap between the two implementations.
+
+## II. Correctness Verification
+
+For each vector size, both kernels calculate the dot product using the same input vectors. The absolute difference between their results is then compared against an established floating-point tolerance.
+
+The assembly implementation is considered correct when the difference between the two results does not exceed the specified tolerance.
+
+The following checks are displayed in the program output:
+
+- **C Result:** The dot product calculated by the C kernel, serving as the reference value.
+- **Assembly Result:** The dot product calculated by the x86-64 assembly kernel.
+- **Difference:** The absolute difference between the C and assembly results.
+- **Tolerance:** The maximum acceptable difference between the two results.
+- **Correctness:** Displays `PASS` when the difference is within the specified tolerance, and `FAIL` otherwise.
+
+### Debug Mode
+
+The following screenshot shows the C reference results and the corresponding x86-64 assembly results, including the correctness checks for all three vector sizes.
+
+![Debug Mode Correctness Check](screenshots/debug_output.png)
+
+### Release Mode
+
+The following screenshot shows the same correctness verification under the Release configuration.
+
+![Release Mode Correctness Check](screenshots/release_output.png)
+
+**Results:** Both implementations produced matching results across all tested vector sizes in both Debug and Release configurations. All comparisons passed the specified floating-point tolerance.
+
+**Note:** The correctness check establishes agreement between the C and assembly implementations. It does not independently establish mathematical accuracy. At n = 2^30, both implementations exhibit a loss of accumulation precision due to the use of single-precision floating-point arithmetic.
+
+## III. Demo Video
