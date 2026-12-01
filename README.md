@@ -55,13 +55,13 @@ The following checks are displayed in the program output:
 
 The following screenshot shows the C reference results and the corresponding x86-64 assembly results, including the correctness checks for all three vector sizes.
 
-![Debug Mode Correctness Check](screenshots/debug_output.png)
+![Debug Mode Correctness Check](debug_output.png)
 
 ### Release Mode
 
 The following screenshot shows the same correctness verification under the Release configuration.
 
-![Release Mode Correctness Check](screenshots/release_output.png)
+![Release Mode Correctness Check](release_output.png)
 
 **Results:** Both implementations produced matching results across all tested vector sizes in both Debug and Release configurations. All comparisons passed the specified floating-point tolerance.
 
